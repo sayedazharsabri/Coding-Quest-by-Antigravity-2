@@ -1,0 +1,178 @@
+:root {
+  /* Playful Light Theme Colors */
+  --bg-app: #f0f4f8;
+  --bg-card: #ffffff;
+  --bg-inner: #f8fafc;
+  
+  --primary: hsl(256, 85%, 62%);        /* Fun Purple */
+  --primary-hover: hsl(256, 85%, 55%);
+  --primary-light: hsl(256, 85%, 95%);
+  
+  --secondary: #ff8a65;      /* Cute Orange */
+  --secondary-hover: #ff7043;
+  --secondary-light: #fbe9e7;
+  
+  --success: #2ecc71;        /* Mint Green */
+  --success-hover: #27ae60;
+  --success-light: #e8f8f0;
+  
+  --warning: #f1c40f;        /* Sunny Yellow */
+  --warning-hover: #f39c12;
+  --warning-light: #fef9e7;
+  
+  --danger: #ff5252;         /* Sweet Coral Red */
+  --danger-hover: #ff3333;
+  --danger-light: #ffebee;
+  
+  --info: #00bcd4;           /* Sky Blue */
+  --info-hover: #00acc1;
+  --info-light: #e0f7fa;
+  
+  --text-main: #2c3e50;
+  --text-muted: #7f8c8d;
+  --text-light: #ffffff;
+  
+  --border: #e2e8f0;
+  --border-focus: hsl(256, 85%, 80%);
+  
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-round: 9999px;
+  
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-inset: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+
+  --font-family: var(--font-outfit), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: var(--font-family);
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* Animations */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(108, 92, 231, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px 8px rgba(108, 92, 231, 0.2);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Utilities */
+.animate-bounce {
+  animation: bounce 2s infinite ease-in-out;
+}
+
+.animate-float {
+  animation: float 4s infinite ease-in-out;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s infinite linear;
+}
+
+.glow-active {
+  animation: pulse-glow 1.5s infinite ease-in-out;
+}
+
+/* Custom Scrollbar for Workspace */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: var(--radius-round);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Glassmorphism panel overlay style */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border: 2px solid #ffffff;
+}
+
+/* Floating Confetti styles */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: var(--primary);
+  border-radius: 50%;
+  animation: fall 3s infinite linear;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
